@@ -3,11 +3,14 @@ package telran.Fibonacci;
 import java.util.Iterator;
 
 public class Fibonacci implements Iterable<Integer> {
-    private final int quantity;
+    private int quantity;
 
     public Fibonacci(int quantity) {
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity must be positive");
+        }
+        if (quantity >= 48) {
+            throw new IllegalArgumentException("Quantity must be less than 48, because of integer overflow");
         }
         this.quantity = quantity;
     }
